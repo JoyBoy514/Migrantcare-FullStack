@@ -7,10 +7,20 @@ function Register(){
     const {register, handleSubmit, formState:{errors}}=useForm({
         resolver: zodResolver(registerschema)
     })
-    function onSubmit(data){
-        console.log(data)
-        alert("registration process is sucessfully completed")
-        navigate("/",{state:data})
+    //function onSubmit(data){
+    //    console.log(data)
+    //    alert("registration process is sucessfully completed")
+    //    navigate("/",{state:data})
+    console.log(data)
+    try{
+              const response= await API.post("api/users/register",data)
+              if(response.data.success===true){
+                navigate("/")
+              }
+
+
+       }catch(error){
+                     console.log(error)
     }
     return(
     <main className=" min-h-screen flex items-center justify-center bg-cyan-100">
