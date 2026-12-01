@@ -11,17 +11,21 @@ function Register(){
     //    console.log(data)
     //    alert("registration process is sucessfully completed")
     //    navigate("/",{state:data})
+
+    const onSubmit=async(data)=>{
     console.log(data)
     try{
               const response= await API.post("api/users/register",data)
               if(response.data.success===true){
                 navigate("/")
+              }else{
+                console.log(response.data)
               }
-
-
-       }catch(error){
-                     console.log(error)
-    }
+       }
+    catch(error){
+                  console.log(error)
+                }
+  }
     return(
     <main className=" min-h-screen flex items-center justify-center bg-cyan-100">
         <div>
@@ -64,7 +68,7 @@ function Register(){
        
       <p>{errors.age?.message}</p>
        
-      <button typre ="submit"
+      <button type ="submit"
         className="h-14 w-full rounded-xl bg-blue-600 text-lg font-bold text-white shadow-lg hover:bg-blue-700"
       >Submit</button>
     

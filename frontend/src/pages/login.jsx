@@ -16,24 +16,22 @@ function Login() {
       [e.target.name] : e.target.value
     })
   }
-  const handleSubmit=(event)=>{
-  event.preventDefault();
-    
-    console.log("login page",logindata)
-    alert("Login Successfully")
-    navigate("/dashboard",{state:logindata})
-  
-  const registerdata=location.state
-
-  if(logindata.username==registerdata.name && logindata.password==registerdata.password){
-    console.log("if sucess")
-    navigate("/dashboard",{state:logindata})
-  }
-  
-  else
-    console.log("Error")
+  const handleSubmit=async(Event)=>{
+    Event.preventDefault();
+   try{
+    const response= await API.post("/api/users/login",logindata)
+    if (response.data.success===true){
+      alert("login success");
+      navigate("/dashboard",{state:response.data.user})
 
     }
+
+   }catch(error){
+    console.log(error.response.data)
+   }
+
+
+  }
     return(
         <>
         
