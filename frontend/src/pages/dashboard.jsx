@@ -5,9 +5,6 @@ import API from "../components/formschema/api";
 function Dashboard(){
     const location=useLocation();
     const [userdata,setUserdata]=useState("");
-    //function displaydata(){
-    //    setUserdata(location.state);
-    //    console.log(userdata)
     const[check,setCheck]=useState(0);
     useEffect(()=>{
         setUserdata(location.state);
@@ -15,7 +12,7 @@ function Dashboard(){
     },[])
 
     const checkpoint=async()=>{
-        const response =await API.get("/api/get")
+        const response =await API.get(" /api/get")
         console.log(response.data);
     }
     return(
