@@ -1,6 +1,7 @@
 function DoctorSettings() {
     return ( 
         <div>
+            
             Doctor Settings Page
         </div>
      );
