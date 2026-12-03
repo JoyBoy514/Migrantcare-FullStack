@@ -18,7 +18,7 @@ function App() {
         <Route path="/patient" element={<Patient/>}/>
         <Route path="/dashboard" element={<Dashboard/>}/>
         <Route path="/register" element={<Register/>}/>
-        <Route path="/doctorlayout" element={<Doctor/>}>
+        <Route path="/doctor" element={<Doctor/>}>
           <Route path ="dashboard" element={<DoctorDashboard/>}/>
           <Route path ="settings" element={<DoctorSettings/>}/>
           <Route path ="doctordetails" element={<DoctorDetails/>}/>
