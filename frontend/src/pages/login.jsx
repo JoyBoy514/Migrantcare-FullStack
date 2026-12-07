@@ -1,11 +1,12 @@
 import { useState } from "react"
 import { useLocation, useNavigate } from "react-router-dom";
 import API from "../components/formschema/api";
+import {jwtDecode} from "jwt-decode";
 function Login() {
   const location =useLocation
   const navigate=useNavigate();
   const[logindata , setLogindata]=useState({
-    username:" ",
+    name:" ",
     email:" ",
     password:" ",
     age:" "
@@ -20,17 +21,27 @@ function Login() {
   const handleSubmit=async(Event)=>{
     Event.preventDefault();
    try{
-    const response= await API.post("/api/users/login",logindata)
+    const response= await API.post("/api/auth/login",logindata)
     if (response.data.success===true){
-      alert("login success");
-      navigate("/dashboard",{state:response.data.user})
+      localStorage.setItem("token",response.data.user.token)
 
+      const decode=jwtDecode(response.data.user.token)
+      console.log(decode)
+
+      if(decode.role==="admin"){
+      alert("login success");
+      navigate("/doctor/dashboard",{state:response.data.user})
+      }  
     }
+    else{
+      alert("login success");
+      navigate("/dashboard",{state: response.data.user})
+    }
+    console.log("Login response:" ,response.data);
 
    }catch(error){
-    console.log(error.response.data)
+    console.log(error.response.data);
    }
-
 
   }
     return(
@@ -58,7 +69,7 @@ function Login() {
         
           <input type="password" required placeholder="Enter your password" name="password" onChange ={handlechange} 
          className="h-14 w-full rounded-xl border-2 border-gray-300 px-5 text-lg outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200" />  
-      
++
       <div>ForgetPassword</div> 
 
       <button typre ="submit"
