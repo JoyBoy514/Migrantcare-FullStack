@@ -7,7 +7,7 @@ const dotenv = require("dotenv")
 dotenv.config()
 connectDB()
 
-const errormiddleware=require("./middleware/errormiddleware.js")
+const errormiddleware=require("./middleware/errorhandlingmiddleware")
 const limiter=require("./middleware/ratelimitermiddleware")
 
 const app = express()
@@ -42,6 +42,6 @@ app.get("/api/get",(req,res)=>{
 })
 app.use(errormiddleware)
 
-app.listen(5000,()=>{
-    console.log("Server is running on port 5000")
+app.listen(5001,()=>{
+    console.log("Server is running on port 5001")
 })

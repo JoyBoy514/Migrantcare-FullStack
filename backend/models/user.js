@@ -1,5 +1,4 @@
 const mongoose = require("mongoose");
-
 const userSchema = new mongoose.Schema({
     name: {
         type:"String",
@@ -13,7 +12,6 @@ const userSchema = new mongoose.Schema({
         trim:true,
         lowercase:true,
         unique:true
-
     },
     password: {
         type :"String",
@@ -28,8 +26,10 @@ const userSchema = new mongoose.Schema({
     role: {
         type:String,
         default:"user",
+    },
+    profilePhotoKey:{
+        type: String,
+        default: null
     }
-    
 })
-
 module.exports = mongoose.model("User", userSchema);

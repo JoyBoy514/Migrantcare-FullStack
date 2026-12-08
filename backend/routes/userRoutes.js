@@ -1,13 +1,37 @@
 const express = require("express")
 const router = express.Router();
 
-const {getUserbyId}=require("../controller/userController");
-const authmiddleware=require("../middleware/authmiddleware");
-const authorizedrole=require("../middleware/rolemiddleware");
+const {getusers, getuserbyId, updateuserprofile, uploadProfilePhoto, getProfilePhoto} = require("../controller/userController");
+const authmiddleware = require("../middleware/authmiddleware");
+const authorizedrole = require("../middleware/rolemiddleware");
+const upload = require("../middleware/uploadmiddleware");
 
-router.get("/getUserbyId",
+router.get("/getusers",
     authmiddleware,
-    authorizedrole("Doctor"),
-    getUserbyId
+    authorizedrole("doctor"),
+    getusers
 )
-module.exports = router;
+
+router.get("/getuserbyid",
+    authmiddleware,
+    getuserbyId
+)
+
+router.patch("/updateuser",authmiddleware,authorizedrole("admin"),updateuserprofile)
+
+router.post(
+  "/upload-profile-photo",
+  authmiddleware,
+  upload.single("profilePhoto"),
+  uploadProfilePhoto
+);
+
+
+router.get(
+  "/get-profile-photo",
+  authmiddleware,
+  getProfilePhoto
+);
+
+
+module.exports = router
