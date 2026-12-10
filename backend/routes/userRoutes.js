@@ -33,5 +33,4 @@ router.get(
   getProfilePhoto
 );
 
-
 module.exports = router
